@@ -1,0 +1,4 @@
+host: localhost
+path: /some/path
+login: gendalf
+password: flyFools

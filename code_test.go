@@ -12,3 +12,17 @@ func TestReadPath_positive(t *testing.T) {
 	require.NoError(t, err, "Test should be positive")
 	require.Equal(t, expRes, result)
 }
+
+func TestReadYaml_positive(t *testing.T) {
+	expRes := "{\n    host: localhost\n  - login: gendalf\n  + login: admin\n  - password: flyFools\n  + password: 12345\n    path: /some/path\n}"
+	result, err := GenDiff("testdata/yamlTest1.yml", "testdata/yamlTest2.yaml", "stylish")
+	require.NoError(t, err, "Test should be positive")
+	require.Equal(t, expRes, result)
+}
+
+func TestReadPath_Error(t *testing.T) {
+	result, err := GenDiff("wrong/path/yamlTest1.yml", "testdata/yamlTest2.yaml", "stylish")
+	require.Error(t, err, "Test should produce an error")
+	require.Contains(t, err.Error(), "no such file or directory", "wrong error message")
+	require.Equal(t, "", result, "result should be empty string")
+}
