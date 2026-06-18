@@ -1,7 +1,7 @@
 package main
 
 import (
-	"code"
+	"code/code"
 	"context"
 	"fmt"
 	"io"
@@ -51,6 +51,6 @@ func RunCLI(ctx context.Context, args []string, writer io.Writer) error {
 func main() {
 	err := RunCLI(context.Background(), os.Args, os.Stdout)
 	if err != nil {
-		return
+		fmt.Println(err)
 	}
 }
